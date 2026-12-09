@@ -78,6 +78,14 @@ drop policy if exists "admin manages announcements" on public.announcements;
 create policy "admin manages announcements" on public.announcements
 for all to authenticated using (public.is_beyou_admin()) with check (public.is_beyou_admin());
 
+-- Table access for the Data API (needed when "Grant API access to new tables automatically" is off).
+-- RLS policies above still decide which rows each role can see or change.
+grant usage on schema public to anon, authenticated;
+grant select on public.events, public.announcements to anon, authenticated;
+grant insert, update, delete on public.events, public.announcements to authenticated;
+grant select on public.site_admins to authenticated;
+grant execute on function public.is_beyou_admin() to anon, authenticated;
+
 -- Replace with the UUID of the single owner/admin account created in Supabase Auth.
 insert into public.site_admins (user_id)
 values ('YOUR_AUTH_USER_UUID')
