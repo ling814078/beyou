@@ -362,6 +362,13 @@ footer a{text-decoration:none;color:var(--green)}
   </div>
 </section>
 
+<section class="events" id="announcements" style="padding-bottom:48px">
+  <div class="in">
+    <div class="head"><span class="label">Latest Updates</span><h2>最新公告</h2><p class="lead">活動提醒與最新異動，統一在這裡更新。</p></div>
+    <div id="publicAnnouncements" class="evs"><p class="aside">目前沒有最新公告。</p></div>
+  </div>
+</section>
+
 <section class="events" id="events">
   <div class="in">
     <div class="head"><span class="label">Upcoming</span><h2>12 月主題小聚</h2></div>
@@ -424,5 +431,28 @@ footer a{text-decoration:none;color:var(--green)}
     <nav aria-label="頁尾連結"><a href="check/">豐盛人生盤點</a><a href="https://ling814078.github.io/linlin/">一對一探索盤點</a><a href="https://ling814078.github.io/imlynn33/">一人工作卡點診斷</a></nav>
   </div>
 </footer>
-</body>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script>
+(async function(){
+  const cfg=window.BEYOU_SUPABASE||{};
+  if(!cfg.url||!cfg.anonKey||cfg.url.includes("YOUR_")||cfg.anonKey.includes("YOUR_")||!window.supabase)return;
+  const client=window.supabase.createClient(cfg.url,cfg.anonKey);
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const dateParts=v=>{const d=new Date(v);return {day:new Intl.DateTimeFormat("en",{day:"2-digit",timeZone:"Asia/Taipei"}).format(d),month:new Intl.DateTimeFormat("en",{month:"short",timeZone:"Asia/Taipei"}).format(d).toUpperCase(),weekday:new Intl.DateTimeFormat("en",{weekday:"short",timeZone:"Asia/Taipei"}).format(d).toUpperCase(),full:new Intl.DateTimeFormat("zh-TW",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Taipei"}).format(d)}};
+  const {data:events,error:eventError}=await client.from("events").select("*").eq("status","published").order("start_at",{ascending:true});
+  if(!eventError&&Array.isArray(events)){
+    const root=document.getElementById("publicEvents");
+    if(root){
+      root.innerHTML=events.length?events.map(e=>{const d=dateParts(e.start_at);const end=e.end_at?dateParts(e.end_at).full:"";const meta=[e.start_at?d.full+(end?"–"+end:""):"",e.venue||"",e.address||"",e.fee||"",e.registration_deadline?"報名截止："+e.registration_deadline:""].filter(Boolean).join("｜");const link=e.registration_url?'<a class="pill pill-green" href="'+esc(e.registration_url)+'" target="_blank" rel="noopener">立即報名 <span class="arrow">↗</span></a>':"";return '<article class="ev"><div class="date"><span>'+d.month+'</span><b>'+d.day+'</b><span>'+d.weekday+'</span></div><div class="ev-b">'+(e.category?'<span class="tag">'+esc(e.category)+'</span>':"")+'<h3>'+esc(e.title)+'</h3><p class="meta">'+esc(meta)+'</p><p>'+esc(e.description).replace(/\n/g,"<br>")+'</p>'+link+'</div></article>'}).join(""):'<p class="aside">目前尚無公開活動，歡迎稍後再來看看。</p>';
+    }
+  }
+  const {data:ann,error:annError}=await client.from("announcements").select("id,title,content,category,pinned,published_at,created_at").eq("status","published").order("pinned",{ascending:false}).order("published_at",{ascending:false});
+  if(!annError&&Array.isArray(ann)){
+    const root=document.getElementById("publicAnnouncements");
+    if(root)root.innerHTML=ann.length?ann.map(a=>'<article class="ev"><div class="date"><span>NEWS</span><b>✦</b><span>'+esc(a.category||"UPDATE")+'</span></div><div class="ev-b">'+(a.pinned?'<span class="tag">置頂公告</span>':"")+'<h3>'+esc(a.title)+'</h3><p class="meta">'+esc(new Intl.DateTimeFormat("zh-TW",{dateStyle:"medium",timeZone:"Asia/Taipei"}).format(new Date(a.published_at||a.created_at)))+'</p><p>'+esc(a.content).replace(/\n/g,"<br>")+'</p></div></article>').join(""):'<p class="aside">目前沒有最新公告。</p>';
+  }
+})();
+</script>\n</body>
 </html>
