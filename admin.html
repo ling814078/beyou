@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeYou 管理後台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F1E9;--paper:#FBF8F3;--green:#2F4A3E;--terra:#A2553B;--ink:#24221F;--muted:#6B655C;--line:#DCD2C4;--sage:#C9D0C3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Noto Sans TC",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.brand{font:700 28px "Noto Serif TC",serif;color:var(--green)}.sub{color:var(--muted);font-size:13px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px;margin:16px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab,.btn{border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:transparent;color:var(--ink)}.tab.active,.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.danger{color:#9c342b;border-color:#d8aaa3}.btn:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}label{display:block;font-weight:700;font-size:13px;margin-bottom:5px}.field{margin:12px 0}input,textarea,select{width:100%;border:1px solid var(--line);background:white;border-radius:8px;padding:10px 12px;color:var(--ink)}textarea{min-height:100px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.list{display:grid;gap:10px}.item{border:1px solid var(--line);border-radius:9px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center}.item small{color:var(--muted)}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:8px;background:#eee8dc;color:var(--muted);margin:12px 0}.error{background:#f6e5e1;color:#8a3028}.success{background:#e5eee6;color:#315b42}.muted{color:var(--muted)}h1,h2,h3{font-family:"Noto Serif TC",serif}h2{font-size:22px;margin:0 0 12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.badge{font-size:12px;border-radius:99px;padding:3px 9px;background:#e8e2d8;color:#5f584f}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div><div class="brand">BeYou <span style="color:var(--terra)">Lab.</span></div><div class="sub">活動與公告管理後台｜僅限管理者使用</div></div><div class="row"><a class="btn" href="./#events">返回官網</a><button id="logout" class="btn hidden">登出</button></div></header>
+<div id="configNotice" class="notice">尚未設定 Supabase 連線。請先依照 README 與 SQL 設定資料庫，再填入 supabase-config.js。</div>
+<section id="loginPanel" class="panel"><h2>管理者登入</h2><p class="muted">請使用已在 Supabase Auth 建立的管理者帳號登入。</p><form id="loginForm"><div class="field"><label>Email</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label>密碼</label><input id="password" type="password" required autocomplete="current-password"></div><button class="btn primary" type="submit">登入後台</button></form><div id="loginMsg" class="notice hidden"></div></section>
+<section id="app" class="hidden">
+<div class="panel"><div class="row"><button class="tab active" data-tab="events">活動管理</button><button class="tab" data-tab="announcements">公告管理</button></div><p class="muted">新增、編輯、發布或下架內容。只有發布中的項目會顯示在公開官網。</p></div>
+<div id="eventsView">
+<div class="panel"><div class="row" style="justify-content:space-between"><h2>活動列表</h2><button id="newEvent" class="btn primary">＋ 新增活動</button></div><div id="eventsList" class="list"></div></div>
+<div id="eventEditor" class="panel hidden"><h2 id="eventEditorTitle">新增活動</h2><form id="eventForm">
+<input id="eventId" type="hidden">
+<div class="grid">
+<div class="field"><label>活動名稱 *</label><input id="evTitle" required></div>
+<div class="field"><label>活動分類</label><select id="evCategory"><option>生活小聚</option><option>主題共學</option><option>女性支持</option><option>跨界共創</option><option>其他</option></select></div>
+<div class="field"><label>開始時間 *</label><input id="evStart" type="datetime-local" required></div>
+<div class="field"><label>結束時間</label><input id="evEnd" type="datetime-local"></div>
+<div class="field"><label>地點</label><input id="evVenue"></div>
+<div class="field"><label>地址</label><input id="evAddress"></div>
+<div class="field"><label>費用說明</label><input id="evFee" placeholder="例如：免費，餐飲自付"></div>
+<div class="field"><label>報名截止日</label><input id="evDeadline" type="date"></div>
+<div class="field"><label>人數上限</label><input id="evCapacity" type="number" min="1"></div>
+<div class="field"><label>報名連結</label><input id="evUrl" type="url" placeholder="https://..."></div>
+<div class="field"><label>主辦／合作夥伴</label><input id="evHost"></div>
+<div class="field"><label>狀態</label><select id="evStatus"><option value="draft">草稿</option><option value="published">發布中</option><option value="closed">報名截止</option><option value="archived">封存</option></select></div>
+</div>
+<div class="field"><label>活動介紹 *</label><textarea id="evDescription" required></textarea></div>
+<div class="check"><input id="evPinned" type="checkbox"><label for="evPinned">置頂活動</label></div>
+<div class="actions"><button class="btn primary" type="submit">儲存活動</button><button class="btn" type="button" id="cancelEvent">取消</button></div>
+</form></div>
+</div>
+<div id="announcementsView" class="hidden">
+<div class="panel"><div class="row" style="justify-content:space-between"><h2>公告列表</h2><button id="newAnnouncement" class="btn primary">＋ 新增公告</button></div><div id="announcementsList" class="list"></div></div>
+<div id="announcementEditor" class="panel hidden"><h2 id="announcementEditorTitle">新增公告</h2><form id="announcementForm">
+<input id="announcementId" type="hidden">
+<div class="grid"><div class="field"><label>公告標題 *</label><input id="anTitle" required></div><div class="field"><label>公告分類</label><select id="anCategory"><option>最新消息</option><option>活動提醒</option><option>活動異動</option><option>社群公告</option></select></div><div class="field"><label>關聯活動（選填）</label><select id="anEvent"><option value="">不關聯活動</option></select></div><div class="field"><label>狀態</label><select id="anStatus"><option value="draft">草稿</option><option value="published">發布中</option><option value="archived">封存</option></select></div></div>
+<div class="field"><label>公告內容 *</label><textarea id="anContent" required></textarea></div>
+<div class="check"><input id="anPinned" type="checkbox"><label for="anPinned">置頂公告</label></div>
+<div class="actions"><button class="btn primary" type="submit">儲存公告</button><button class="btn" type="button" id="cancelAnnouncement">取消</button></div>
+</form></div>
+</div>
+<div id="appMsg" class="notice hidden"></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script>
+(()=>{
+const cfg=window.BEYOU_SUPABASE||{};
+const configured=!!(cfg.url&&cfg.anonKey&&!cfg.url.includes("YOUR_")&&!cfg.anonKey.includes("YOUR_"));
+const $=id=>document.getElementById(id);
+const statusName={draft:"草稿",published:"發布中",closed:"報名截止",archived:"封存"};
+let db=null,events=[];
+const msg=(id,text,type="notice")=>{const el=$(id);el.textContent=text;el.className="notice "+type;el.classList.remove("hidden")};
+const hide=id=>$(id).classList.add("hidden");
+const show=id=>$(id).classList.remove("hidden");
+if(!configured||!window.supabase){$("configNotice").textContent="尚未完成 Supabase 設定。請依照專案內 README_SUPABASE.md 建立資料庫、管理者帳號及設定檔。";return}
+hide("configNotice");db=window.supabase.createClient(cfg.url,cfg.anonKey);
+async function guard(){const {data:{session}}=await db.auth.getSession();if(!session){show("loginPanel");hide("app");hide("logout");return}const {data,error}=await db.from("site_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();if(error||!data){await db.auth.signOut();msg("loginMsg","此帳號沒有 BeYou 管理權限。","error");show("loginPanel");hide("app");return}hide("loginPanel");show("app");show("logout");await refresh()}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){msg("loginMsg","登入失敗："+error.message,"error");return}hide("loginMsg");await guard()});
+$("logout").onclick=async()=>{await db.auth.signOut();await guard()};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));$("eventsView").classList.toggle("hidden",b.dataset.tab!=="events");$("announcementsView").classList.toggle("hidden",b.dataset.tab!=="announcements")});
+const fmt=v=>v?new Date(v).toLocaleString("zh-TW",{dateStyle:"medium",timeStyle:"short"}):"未設定";
+async function refresh(){await loadEvents();await loadAnnouncements()}
+async function loadEvents(){const {data,error}=await db.from("events").select("*").order("start_at",{ascending:true});if(error){msg("appMsg","讀取活動失敗："+error.message,"error");return}events=data||[];$("eventsList").innerHTML=events.length?events.map(x=>'<div class="item"><div><b>'+esc(x.title)+'</b><br><small>'+fmt(x.start_at)+' · '+esc(x.venue||"地點待定")+' · '+statusName[x.status]+'</small></div><div class="actions"><button class="btn" data-edit-event="'+x.id+'">編輯</button><button class="btn danger" data-delete-event="'+x.id+'">刪除</button></div></div>').join():'<p class="muted">目前沒有活動。</p>';$("anEvent").innerHTML='<option value="">不關聯活動</option>'+events.map(x=>'<option value="'+x.id+'">'+esc(x.title)+'</option>').join();document.querySelectorAll("[data-edit-event]").forEach(b=>b.onclick=()=>editEvent(b.dataset.editEvent));document.querySelectorAll("[data-delete-event]").forEach(b=>b.onclick=()=>deleteRow("events",b.dataset.deleteEvent))}
+async function loadAnnouncements(){const {data,error}=await db.from("announcements").select("*,events(title)").order("created_at",{ascending:false});if(error){msg("appMsg","讀取公告失敗："+error.message,"error");return}const rows=data||[];$("announcementsList").innerHTML=rows.length?rows.map(x=>'<div class="item"><div><b>'+esc(x.title)+'</b><br><small>'+esc(x.category||"公告")+' · '+statusName[x.status]+' · '+(x.events?.title?esc(x.events.title):"未關聯活動")+'</small></div><div class="actions"><button class="btn" data-edit-ann="'+x.id+'">編輯</button><button class="btn danger" data-delete-ann="'+x.id+'">刪除</button></div></div>').join():'<p class="muted">目前沒有公告。</p>';document.querySelectorAll("[data-edit-ann]").forEach(b=>b.onclick=()=>editAnnouncement(b.dataset.editAnn));document.querySelectorAll("[data-delete-ann]").forEach(b=>b.onclick=()=>deleteRow("announcements",b.dataset.deleteAnn))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function val(id){return $(id).value}
+function set(id,v){$(id).value=v??""}
+function local(v){if(!v)return"";const d=new Date(v);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
+$("newEvent").onclick=()=>{ $("eventForm").reset();set("eventId","");$("eventEditorTitle").textContent="新增活動";show("eventEditor")};
+$("cancelEvent").onclick=()=>hide("eventEditor");
+async function editEvent(id){const x=events.find(y=>y.id===id);if(!x)return;set("eventId",x.id);set("evTitle",x.title);set("evCategory",x.category);set("evStart",local(x.start_at));set("evEnd",local(x.end_at));set("evVenue",x.venue);set("evAddress",x.address);set("evFee",x.fee);set("evDeadline",x.registration_deadline);set("evCapacity",x.capacity);set("evUrl",x.registration_url);set("evHost",x.host);set("evStatus",x.status);set("evDescription",x.description);$("evPinned").checked=!!x.pinned;$("eventEditorTitle").textContent="編輯活動";show("eventEditor");$("eventEditor").scrollIntoView({behavior:"smooth"})}
+$("eventForm").onsubmit=async e=>{e.preventDefault();const id=val("eventId");const row={title:val("evTitle"),category:val("evCategory"),start_at:new Date(val("evStart")).toISOString(),end_at:val("evEnd")?new Date(val("evEnd")).toISOString():null,venue:val("evVenue"),address:val("evAddress"),fee:val("evFee"),registration_deadline:val("evDeadline")||null,capacity:val("evCapacity")?Number(val("evCapacity")):null,registration_url:val("evUrl"),host:val("evHost"),status:val("evStatus"),description:val("evDescription"),pinned:$("evPinned").checked};const q=id?db.from("events").update(row).eq("id",id):db.from("events").insert(row);const {error}=await q;if(error){msg("appMsg","儲存活動失敗："+error.message,"error");return}hide("eventEditor");msg("appMsg","活動已儲存。","success");await refresh()};
+$("newAnnouncement").onclick=()=>{$("announcementForm").reset();set("announcementId","");$("announcementEditorTitle").textContent="新增公告";show("announcementEditor")};
+$("cancelAnnouncement").onclick=()=>hide("announcementEditor");
+async function editAnnouncement(id){const {data,error}=await db.from("announcements").select("*").eq("id",id).single();if(error){msg("appMsg",error.message,"error");return}set("announcementId",data.id);set("anTitle",data.title);set("anCategory",data.category);set("anEvent",data.event_id);set("anStatus",data.status);set("anContent",data.content);$("anPinned").checked=!!data.pinned;$("announcementEditorTitle").textContent="編輯公告";show("announcementEditor");$("announcementEditor").scrollIntoView({behavior:"smooth"})}
+$("announcementForm").onsubmit=async e=>{e.preventDefault();const id=val("announcementId");const row={title:val("anTitle"),category:val("anCategory"),event_id:val("anEvent")||null,status:val("anStatus"),content:val("anContent"),pinned:$("anPinned").checked,published_at:val("anStatus")==="published"?new Date().toISOString():null};const q=id?db.from("announcements").update(row).eq("id",id):db.from("announcements").insert(row);const {error}=await q;if(error){msg("appMsg","儲存公告失敗："+error.message,"error");return}hide("announcementEditor");msg("appMsg","公告已儲存。","success");await refresh()};
+async function deleteRow(table,id){if(!confirm("確定要刪除這筆資料？此動作無法復原。"))return;const {error}=await db.from(table).delete().eq("id",id);if(error){msg("appMsg","刪除失敗："+error.message,"error");return}msg("appMsg","已刪除。","success");await refresh()}
+db.auth.onAuthStateChange(()=>{});
+guard();
+})();
+</script></body></html>
