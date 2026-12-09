@@ -362,7 +362,7 @@ footer a{text-decoration:none;color:var(--green)}
   </div>
 </section>
 
-<section class="events" id="announcements" style="padding-bottom:48px">
+<section class="events" id="announcements" style="padding-bottom:48px" hidden>
   <div class="in">
     <div class="head"><span class="label">Latest Updates</span><h2>最新公告</h2><p class="lead">活動提醒與最新異動，統一在這裡更新。</p></div>
     <div id="publicAnnouncements" class="evs"><p class="aside">目前沒有最新公告。</p></div>
@@ -372,7 +372,7 @@ footer a{text-decoration:none;color:var(--green)}
 <section class="events" id="events">
   <div class="in">
     <div class="head"><span class="label">Upcoming</span><h2>12 月主題小聚</h2></div>
-    <div class="evs">
+    <div class="evs" id="publicEvents">
     <article class="ev">
       <div class="date"><span>DEC</span><b>15</b><span>TUE</span></div>
       <div class="ev-b">
@@ -432,7 +432,7 @@ footer a{text-decoration:none;color:var(--green)}
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="./supabase-config.js"></script>
 <script>
 (async function(){
@@ -445,14 +445,15 @@ footer a{text-decoration:none;color:var(--green)}
   if(!eventError&&Array.isArray(events)){
     const root=document.getElementById("publicEvents");
     if(root){
-      root.innerHTML=events.length?events.map(e=>{const d=dateParts(e.start_at);const end=e.end_at?dateParts(e.end_at).full:"";const meta=[e.start_at?d.full+(end?"–"+end:""):"",e.venue||"",e.address||"",e.fee||"",e.registration_deadline?"報名截止："+e.registration_deadline:""].filter(Boolean).join("｜");const link=e.registration_url?'<a class="pill pill-green" href="'+esc(e.registration_url)+'" target="_blank" rel="noopener">立即報名 <span class="arrow">↗</span></a>':"";return '<article class="ev"><div class="date"><span>'+d.month+'</span><b>'+d.day+'</b><span>'+d.weekday+'</span></div><div class="ev-b">'+(e.category?'<span class="tag">'+esc(e.category)+'</span>':"")+'<h3>'+esc(e.title)+'</h3><p class="meta">'+esc(meta)+'</p><p>'+esc(e.description).replace(/\n/g,"<br>")+'</p>'+link+'</div></article>'}).join(""):'<p class="aside">目前尚無公開活動，歡迎稍後再來看看。</p>';
+      if(events.length)root.innerHTML=events.map(e=>{const d=dateParts(e.start_at);const end=e.end_at?dateParts(e.end_at).full:"";const meta=[e.start_at?d.full+(end?"–"+end:""):"",e.venue||"",e.address||"",e.fee||"",e.registration_deadline?"報名截止："+e.registration_deadline:""].filter(Boolean).join("｜");const link=e.registration_url?'<a class="pill pill-green" href="'+esc(e.registration_url)+'" target="_blank" rel="noopener">立即報名 <span class="arrow">↗</span></a>':"";return '<article class="ev"><div class="date"><span>'+d.month+'</span><b>'+d.day+'</b><span>'+d.weekday+'</span></div><div class="ev-b">'+(e.category?'<span class="tag">'+esc(e.category)+'</span>':"")+'<h3>'+esc(e.title)+'</h3><p class="meta">'+esc(meta)+'</p><p>'+esc(e.description).replace(/\n/g,"<br>")+'</p>'+link+'</div></article>'}).join("");
     }
   }
   const {data:ann,error:annError}=await client.from("announcements").select("id,title,content,category,pinned,published_at,created_at").eq("status","published").order("pinned",{ascending:false}).order("published_at",{ascending:false});
   if(!annError&&Array.isArray(ann)){
     const root=document.getElementById("publicAnnouncements");
-    if(root)root.innerHTML=ann.length?ann.map(a=>'<article class="ev"><div class="date"><span>NEWS</span><b>✦</b><span>'+esc(a.category||"UPDATE")+'</span></div><div class="ev-b">'+(a.pinned?'<span class="tag">置頂公告</span>':"")+'<h3>'+esc(a.title)+'</h3><p class="meta">'+esc(new Intl.DateTimeFormat("zh-TW",{dateStyle:"medium",timeZone:"Asia/Taipei"}).format(new Date(a.published_at||a.created_at)))+'</p><p>'+esc(a.content).replace(/\n/g,"<br>")+'</p></div></article>').join(""):'<p class="aside">目前沒有最新公告。</p>';
+    if(root&&ann.length){document.getElementById("announcements").hidden=false;root.innerHTML=ann.map(a=>'<article class="ev"><div class="date"><span>NEWS</span><b>✦</b><span>'+esc(a.category||"UPDATE")+'</span></div><div class="ev-b">'+(a.pinned?'<span class="tag">置頂公告</span>':"")+'<h3>'+esc(a.title)+'</h3><p class="meta">'+esc(new Intl.DateTimeFormat("zh-TW",{dateStyle:"medium",timeZone:"Asia/Taipei"}).format(new Date(a.published_at||a.created_at)))+'</p><p>'+esc(a.content).replace(/\n/g,"<br>")+'</p></div></article>').join("");}
   }
 })();
-</script>\n</body>
+</script>
+</body>
 </html>
