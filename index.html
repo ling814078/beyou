@@ -187,6 +187,15 @@ footer nav{position:static;background:none;border:0;backdrop-filter:none;display
 footer a{text-decoration:none;color:var(--green)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill,.r{transition:none}}
 </style>
+<script>if (new URLSearchParams(location.search).get('embed') === 'events') document.documentElement.classList.add('events-embed');</script>
+<style>
+.events-embed body> :not(main), .events-embed main> :not(#events) { display:none!important }
+.events-embed body { margin:0; background:transparent }
+.events-embed #events { margin:0; padding:0!important }
+.events-embed #events .in { max-width:none; padding:2px 0 8px }
+.events-embed #events .head, .events-embed #events .aside { display:none }
+.events-embed #events .evs { margin:0 }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">跳至主要內容</a>
@@ -454,6 +463,16 @@ footer a{text-decoration:none;color:var(--green)}
     if(root&&ann.length){document.getElementById("announcements").hidden=false;root.innerHTML=ann.map(a=>'<article class="ev"><div class="date"><span>NEWS</span><b>✦</b><span>'+esc(a.category||"UPDATE")+'</span></div><div class="ev-b">'+(a.pinned?'<span class="tag">置頂公告</span>':"")+'<h3>'+esc(a.title)+'</h3><p class="meta">'+esc(new Intl.DateTimeFormat("zh-TW",{dateStyle:"medium",timeZone:"Asia/Taipei"}).format(new Date(a.published_at||a.created_at)))+'</p><p>'+esc(a.content).replace(/\n/g,"<br>")+'</p></div></article>').join("");}
   }
 })();
+</script>
+<script>
+if (document.documentElement.classList.contains('events-embed') && window.parent !== window) {
+  const eventSection = document.getElementById('events');
+  const target = 'https://beyou-private-resource-hub.imlynn33.chatgpt.site';
+  const sendSize = () => window.parent.postMessage({type:'beyou-events-height', height:Math.ceil(eventSection.getBoundingClientRect().height)}, target);
+  new ResizeObserver(sendSize).observe(eventSection);
+  addEventListener('load', sendSize, {once:true});
+  sendSize();
+}
 </script>
 </body>
 </html>
