@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>完整版豐盛人生盤點｜BeYou × Lynn</title>
-<meta name="description" content="豐盛人生盤點完整版：3 題深度書寫＋30 天行動卡。資料只存在妳的瀏覽器。">
+<meta name="description" content="豐盛人生盤點完整版：看懂妳的卡法＋7 天小實驗。資料只存在妳的瀏覽器。">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,33 +45,29 @@ section{display:flex;flex-direction:column;gap:16px;min-width:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:36px}
 .chip[aria-pressed="true"]{background:var(--low);border-color:var(--low);color:#fff}
-.q{display:flex;flex-direction:column;gap:8px}
-.q h3{font-family:var(--f-display);font-size:19px;line-height:1.5}
-.q .n{color:var(--accent);margin-right:6px}
-textarea{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:120px;resize:vertical}
-.saved{font-size:12px;color:var(--muted);align-self:flex-end}
-.bar{height:8px;background:var(--accent-soft);border-radius:999px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
-.filters{display:flex;flex-wrap:wrap;gap:6px}
-.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
-.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.cards{display:grid;grid-template-columns:1fr;gap:10px}
-@media (min-width:520px){.cards{grid-template-columns:1fr 1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.card.mine{border-color:var(--low)}
-.card.done{opacity:.55}
-.card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.card .day{font-family:var(--f-display);font-weight:700;color:var(--accent)}
-.tags{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
-.tag{border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--muted)}
-.tag.dim{border-color:var(--accent);color:var(--accent)}
-.card.mine .tag.dim{border-color:var(--low);color:var(--low)}
-.card p{margin:0;font-size:15px}
-.card label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer}
-.card input{width:20px;height:20px;accent-color:var(--ok)}
+.type{font-family:var(--f-display);font-size:20px;font-weight:700;line-height:1.4}
+.type small{display:block;font-family:var(--f-body);font-size:15px;font-weight:400;color:var(--muted)}
+.dim{display:flex;flex-direction:column;gap:12px}
+.dim h3{font-family:var(--f-display);font-size:20px}
+.dim .big{font-size:18px;line-height:1.75}
+.dim .row2{font-size:16px}
+.dim .lab{color:var(--accent);font-weight:700;margin-right:4px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.days label,.check label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.days label{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 8px;font-size:15px;justify-content:center;white-space:nowrap}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--ok);flex:none}
+.check{display:flex;flex-direction:column;gap:10px}
+.check label{align-items:flex-start;line-height:1.6}
+select,textarea{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.ok{color:var(--ok);font-weight:700;margin:0}
+.next{display:flex;flex-direction:column;gap:12px}
+.next .box h3{font-family:var(--f-display);font-size:19px}
+.next .box.hl{border-color:var(--low)}
 .send{background:var(--accent);color:#fff;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px}
-.send h2,.send .step b{color:#fff}
+.send h2,.send .step b,.send h3{color:#fff}
 .send p{margin:0}
+.send textarea{background:rgba(255,255,255,.92);color:#3d3530;border:0}
 .msg{background:rgba(255,255,255,.16);border-radius:12px;padding:12px 14px;font-size:14px;white-space:pre-wrap;word-break:break-word}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:46px}
@@ -83,10 +79,8 @@ footer{text-align:center;font-size:13px;color:var(--muted);display:flex;flex-dir
 footer a{color:var(--accent)}
 @media print{
   body{background:#fff;color:#000;padding:0}
-  .send,.filters,.noprint,.saved{display:none!important}
-  .card{break-inside:avoid}
-  .card.done{opacity:1}
-  textarea{border:1px solid #999;min-height:160px}
+  .send,.noprint{display:none!important}
+  .box{break-inside:avoid}
 }
 </style>
 </head>
@@ -95,12 +89,12 @@ footer a{color:var(--accent)}
   <header>
     <div class="eyebrow">BeYou 豐盛實驗室 × Lynn</div>
     <h1>完整版豐盛人生盤點</h1>
-    <p class="lede">3 題深度書寫，加上 30 天行動卡。一天一張，做不完也沒關係。</p>
-    <p class="privacy">妳寫的內容只存在這台裝置的瀏覽器，不會自動上傳。換手機或清瀏覽器前，可以用最下面的「列印／存成 PDF」留一份。</p>
+    <p class="lede">看懂妳的卡法，加上 7 天小實驗。分數只是訊號，這一份告訴妳它在說什麼、接下來怎麼走。</p>
+    <p class="privacy">妳勾選和寫下的內容只存在這台裝置的瀏覽器，不會自動上傳。換手機或清瀏覽器前，可以用最下面的「列印／存成 PDF」留一份。</p>
   </header>
 
   <section>
-    <div class="step"><b>STEP 1</b><h2>妳的生命之輪</h2></div>
+    <div class="step"><b>STEP 1</b><h2>妳的分數</h2></div>
     <div id="hasScores" class="box" hidden>
       <div class="scores" id="scores"></div>
       <p class="hint" id="scoreLine"></p>
@@ -109,34 +103,52 @@ footer a{color:var(--accent)}
       <p>這台裝置上還沒有妳的盤點分數。可以先花 3 分鐘<a href="./" style="color:var(--accent);font-weight:700">做豐盛人生盤點</a>，回來就會自動帶入；或者直接選兩個妳最想照顧的面向：</p>
     </div>
     <div class="chips" id="chips" aria-label="選擇想先照顧的兩個面向"></div>
-    <p class="hint">點選可以換成別的兩項，下面的書寫題和行動卡會跟著調整。</p>
+    <p class="hint">點選可以換成別的兩項，下面的內容會跟著調整。</p>
   </section>
 
   <section>
-    <div class="step"><b>STEP 2</b><h2>3 題深度書寫</h2></div>
-    <p class="hint">不用寫得漂亮，寫下第一個冒出來的念頭就好。每題 5–10 分鐘。</p>
-    <div id="qs" style="display:flex;flex-direction:column;gap:20px"></div>
-    <span class="saved" id="saved" aria-live="polite"></span>
+    <div class="step"><b>STEP 2</b><h2>看懂妳的卡法</h2></div>
+    <div class="box"><div class="type" id="typeBox"></div></div>
+    <div id="dims" style="display:flex;flex-direction:column;gap:14px"></div>
+    <p class="hint" id="topLine"></p>
   </section>
 
   <section>
-    <div class="step"><b>STEP 3</b><h2>30 天行動卡</h2></div>
-    <p class="hint">紅框是妳想先照顧的兩項，已經排在前面。三種卡：為自己做的一件事、認識一個新朋友、參加一場活動。</p>
-    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
-    <p class="hint" id="progress"></p>
-    <div class="filters" id="filters"></div>
-    <div class="cards" id="cards"></div>
+    <div class="step"><b>STEP 3</b><h2>7 天小實驗</h2></div>
+    <p class="hint">從上面挑一句「這週試試」，做到一天就打一個勾。做到 3 天就算完成，不用全勤。</p>
+    <div class="box">
+      <label for="tryPick" class="hint">我的「這週試試」</label>
+      <select id="tryPick"></select>
+      <div class="days" id="days"></div>
+      <p class="ok" id="okLine" hidden>做到 3 天了，這次的小實驗算完成。</p>
+    </div>
+    <div class="box">
+      <h3 style="font-family:var(--f-display);font-size:19px">第 7 天，勾一個最像妳的：</h3>
+      <div class="check" id="selfCheck"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="step"><b>STEP 4</b><h2>卡住時的下一步</h2></div>
+    <p class="hint">卡住不是失敗，是該找人一起看的時候。</p>
+    <div class="next">
+      <div class="box" id="n1"><h3>想聊聊妳的結果？</h3><p>在 LINE 直接回我一句：妳最低的那一項，現在最卡的是什麼。我會親自看、親自回。</p></div>
+      <div class="box" id="n2"><h3>想跟一群人一起走？</h3><p>BeYou 豐盛實驗室每週有小練習和真心話時間。在 LINE 傳「小聚」，我傳加入方式給妳。</p></div>
+      <div class="box" id="n3"><h3>想深入整理人生方向？</h3><p>一對一探索盤點：60 分鐘線上對談＋書面報告，首波 15 位 NT$888。在 LINE 傳「一對一」，我傳時間跟方式給妳。</p></div>
+    </div>
   </section>
 
   <section class="send">
-    <div class="step"><b>STEP 4</b><h2>傳給 Lynn</h2></div>
-    <p>想讓我知道妳走到哪，可以把下面這段傳到官方 LINE。書寫的內容不會一起送出，只有妳選擇放進去的那一句。</p>
+    <div class="step"><b>LINE</b><h2>回我一句就好</h2></div>
+    <label for="stuck">妳最低的那一項，現在最卡的是什麼？（可以不寫）</label>
+    <textarea id="stuck" maxlength="200" placeholder="例如：知道要早點睡，但孩子睡了才有自己的時間"></textarea>
+    <p class="small">會傳出去的只有下面這段文字：</p>
     <div class="msg" id="msg"></div>
     <div class="row">
       <a class="btn btn-line" id="lineBtn" target="_blank" rel="noopener">開啟 LINE 傳送</a>
       <button class="btn btn-ghost" id="copyBtn" type="button">複製訊息</button>
     </div>
-    <p class="small">打不開的話：複製訊息，到 LINE 搜尋 ID @514bnkfe 貼上傳送。想跟其他人一起從經驗裡找優勢，在 LINE 輸入「實驗室」加入優勢線索實驗室等候名單。</p>
+    <p class="small">打不開的話：複製訊息，到 LINE 搜尋 ID @514bnkfe 貼上傳送。</p>
   </section>
 
   <div class="row noprint">
@@ -163,46 +175,25 @@ function el(tag,attrs,...kids){const n=document.createElement(tag);
     if(k==='class')n.className=v;else if(k==='text')n.textContent=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}
   kids.flat().forEach(c=>{if(c==null||c===false)return;n.appendChild(typeof c==='string'?document.createTextNode(c):c)});return n}
 
-/* 與盤點頁同一組 8 維度與順序（localStorage key: abundance-scores） */
-const D=[['健康','健康身體'],['家庭','家庭關係'],['伴侶','伴侶親密'],['朋友','朋友社群'],['金錢','金錢財富'],['工作','工作事業'],['成長','自我成長'],['快樂','每日快樂']];
-const CAT={self:'為自己做的一件事',friend:'認識一個新朋友',event:'參加一場活動'};
-const CARDS=[
- ['h1',0,'self','今天晚上提早 30 分鐘上床，不補工作、不滑手機。'],
- ['h2',0,'self','午餐離開座位吃，吃完走 10 分鐘。'],
- ['h3',0,'self','寫下這週身體最累的一刻：那時候妳在做什麼？'],
- ['h4',0,'self','設 3 個喝水提醒，做滿一天。'],
- ['f1',1,'self','找一件「其實不一定要妳做」的家事，交出去一次。'],
- ['f2',1,'self','跟家人說一句平常沒說出口的需要，只說一句。'],
- ['f3',1,'self','留 20 分鐘給自己，先跟家人說好這段時間不找妳。'],
- ['f4',1,'self','列出家裡每週固定的 10 件事，圈出哪些可以輪流。'],
- ['p1',2,'self','一段 10 分鐘、不談孩子和帳單的對話。單身的話，約自己好好吃一頓。'],
- ['p2',2,'self','說一件對方最近做了、妳很感謝的事。單身的話，寫給自己。'],
- ['p3',2,'self','一起做一件很久沒做的小事，散步、看一部片都可以。'],
- ['c1',3,'friend','傳訊息給一位很久沒聊的人，只問一句「最近好嗎？」'],
- ['c2',3,'friend','在妳所在的群組，認真回一則別人的貼文，不只按讚。'],
- ['c3',3,'friend','約一位只見過一兩次、但聊得來的人喝杯咖啡。'],
- ['c4',3,'friend','這週認識一個新朋友，活動、課程、社群都可以，留下聯絡方式。'],
- ['m1',4,'self','花 15 分鐘寫下上個月最大的 3 筆支出，只看，不批判。'],
- ['m2',4,'self','把所有帳戶的總額寫在一張紙上，就這樣。'],
- ['m3',4,'friend','找一件妳會的事，問一個人：「如果我做這個，妳會想付多少？」'],
- ['m4',4,'event','參加一場和錢有關的講座或讀書會，線上也可以。'],
- ['w1',5,'self','寫下最近最有成就感的一件事，想想它為什麼讓妳有感覺。'],
- ['w2',5,'self','列出過去一年別人主動來問妳的 5 件事，圈出被問最多次的那件。'],
- ['w3',5,'event','參加一場跟妳想做的方向有關的活動，記下一個讓妳心動的人或做法。'],
- ['w4',5,'friend','跟一位已經在做妳想做的事的人聊 20 分鐘。'],
- ['g1',6,'self','在行事曆上鎖 30 分鐘，只學一樣想學的東西。'],
- ['g2',6,'self','把收藏很久的一篇文章或影片看完，寫下一句用得上的話。'],
- ['g3',6,'event','報名一場小型工作坊或共學，主題是妳好奇很久的。'],
- ['g4',6,'friend','教別人一件妳會的事，結束後問她：「學到最有用的是什麼？」'],
- ['j1',7,'self','做一件純粹好玩、沒有任何目的的小事。'],
- ['j2',7,'event','去一個沒去過的地方待 30 分鐘，咖啡店、公園、市集都可以。'],
- ['j3',7,'self','睡前寫下 3 件今天讓妳笑出來的事，再小都算。']
+/* 與盤點頁同一組 8 維度與順序（localStorage key: abundance-scores）；內容與 Canva 完整版一致 */
+const D=[
+ ['健康','健康身體','身體通常是最早舉手、卻最晚被聽見的那一個。妳不是不知道要休息，是休息一直排不進前三名。','「等忙完這陣子就好。」這陣子通常不會結束。','挑一天提早 30 分鐘上床，不補工作、不滑手機。','試了兩週還是累，卻說不出累在哪裡。'],
+ ['家庭','家庭關係','家裡的角色很難放下。妳一直在照顧大家，卻很少被照顧。','「我多做一點，大家就會好過一點。」','找一件「其實不一定要妳做」的家事，交出去一次。','一回到家就累，常覺得只有自己在撐。'],
+ ['伴侶','伴侶親密','親密感常常是被忙碌擠掉了，不是消失了。','「他應該懂我。」沒說出口的需要，很難被接住。','一次 10 分鐘、不談孩子和帳單的對話。單身的話，約自己好好吃一頓晚餐。','對話只剩下事情的分工。'],
+ ['朋友','朋友社群','妳缺的可能不是朋友，而是一個能說真話的地方。','「大家都很忙，不要打擾別人。」','傳訊息給一位很久沒聊的人，只問一句「最近好嗎？」','心裡有事，卻想不到可以跟誰說。'],
+ ['金錢','金錢財富','對錢的焦慮常常來自「看不清楚」，不是「不夠多」。','「賺多一點就不會焦慮了。」','花 15 分鐘寫下上個月最大的 3 筆支出，只看，不批判。','一想到錢就想逃避，連帳戶都不太敢打開。'],
+ ['工作','工作事業','低分不一定代表要換工作，有時是在做的事跟在乎的事脫節了。','「再撐一下，成就感就會回來。」','寫下最近最有成就感的一件事，想想它為什麼讓妳有感覺。','每天都很忙，卻說不出自己在往哪裡走。'],
+ ['成長','自我成長','不是妳不上進，是時間都給了別人。','「等有空再來學。」有空通常不會自己出現。','在行事曆上鎖 30 分鐘，只留給自己學一樣想學的東西。','收藏了很多課，一堂都還沒開始。'],
+ ['快樂','每日快樂','快樂常常不是被奪走，是被「等一下再說」一直延後。','「要先把該做的做完，才有資格放鬆。」','做一件純粹好玩、沒有任何目的的小事。','想不起來上一次真心大笑，是什麼時候。']
 ];
-const KEY='beyou-full-v1';
-const data=Object.assign({answers:['','',''],done:{},pick:null,filter:'all',share:''},store.get(KEY)||{});
+const TYPES={E:['能量透支型','不是不夠努力，是電量不夠。先補電，再談目標。'],R:['關係耗損型','一直在給，很少被接住。先把一點點力氣留給自己。'],C:['連結斷線型','生活圈太小，想法只在自己腦中打轉。先打開一個小窗口。'],P:['方向卡關型','很忙，卻不確定在往哪裡走。先看清楚，再決定要不要換。']};
+const TYPE_OF=['E','R','R','C','P','P','C','E'];
+const CHECKS=[['done3','做到 3 天以上：下個月換一項，再做一次。'],['notime','想做，但一直排不出時間。'],['stuck','做了，心裡還是卡卡的。']];
+
+const KEY='beyou-full-v2';
+const data=Object.assign({pick:null,tryDim:null,days:[],check:'',stuck:''},store.get(KEY)||{});
 const saveData=()=>store.set(KEY,data);
 
-/* 分數 */
 const sv=store.get('abundance-scores');
 const scores=(Array.isArray(sv)&&sv.length===8&&sv.every(v=>Number.isInteger(v)&&v>=1&&v<=10))?sv:null;
 function autoLow(){return scores.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,2).map(x=>x[1])}
@@ -213,79 +204,70 @@ function renderScores(){
   if(!scores){$('noScores').hidden=false;return}
   $('hasScores').hidden=false;const box=$('scores');box.textContent='';
   D.forEach((d,i)=>box.appendChild(el('div',{class:'sc'+(low.includes(i)?' low':'')+(i===top&&!low.includes(i)?' top':'')},d[0],el('b',{text:String(scores[i])}))));
-  const avg=(scores.reduce((a,b)=>a+b,0)/8).toFixed(1);
-  $('scoreLine').textContent=`最支撐妳的是「${D[top][0]}」，想先照顧的是「${low.map(i=>D[i][0]).join('」和「')||'—'}」，平均 ${avg} 分。`;
+  $('scoreLine').textContent=`最支撐妳的是「${D[top][0]}」，想先照顧的是「${low.map(i=>D[i][0]).join('」和「')||'—'}」。`;
 }
 function renderChips(){
   const box=$('chips');box.textContent='';
   D.forEach((d,i)=>box.appendChild(el('button',{type:'button',class:'chip','aria-pressed':String(low.includes(i)),text:d[0],onclick:()=>{
     if(low.includes(i)){low=low.filter(x=>x!==i)}else{low=low.length>=2?[low[1],i]:[...low,i]}
-    data.pick=low.length===2?low:null;saveData();renderAll();
+    data.pick=low.length===2?low:null;if(!low.includes(data.tryDim))data.tryDim=null;saveData();renderAll();
   }})));
 }
-
-/* 書寫題 */
-function qTexts(){
-  const L=low.length?`「${D[low[0]][0]}」`:'最低的那一項';
-  const T=top!=null&&!low.includes(top)?`「${D[top][0]}」`:'分數最高的那一項';
-  return [
-    ['它是從什麼時候開始變低的？',`回想${L}：它是從什麼時候開始變低的？那時候發生了什麼事，妳做了什麼選擇？`],
-    ['它是怎麼被妳養起來的？',`看看${T}：它是怎麼被妳養起來的？妳做了哪些事、誰幫過妳？有沒有一個做法，可以搬到${L}身上試試看？`],
-    ['三個月後的一個早上',`如果三個月後，${L}往上 2 分，妳的一個早上會有什麼不一樣？寫下那個畫面，最後寫一句：這週我可以先做的一件事是＿＿。`]
-  ];
+function typeKeys(){return [...new Set(low.map(i=>TYPE_OF[i]))]}
+function renderType(){
+  const box=$('typeBox');box.textContent='';
+  const ks=typeKeys();
+  if(!ks.length){box.appendChild(el('span',{text:'先在上面選兩個面向'}));return}
+  if(ks.length===1){box.append(TYPES[ks[0]][0],el('small',{text:TYPES[ks[0]][1]}));return}
+  box.append(ks.map(k=>TYPES[k][0]).join('＋'),el('small',{text:'妳最低的兩項分在不同組。先看妳此刻最想照顧的那一項就好。'}));
 }
-let t;
-function renderQs(){
-  const box=$('qs');box.textContent='';
-  qTexts().forEach((q,i)=>{
-    const ta=el('textarea',{'aria-label':'第 '+(i+1)+' 題回答',placeholder:'寫在這裡…'});ta.value=data.answers[i]||'';
-    ta.addEventListener('input',()=>{data.answers[i]=ta.value.slice(0,3000);clearTimeout(t);t=setTimeout(()=>{saveData();$('saved').textContent='已自動存在這台裝置';renderMsg()},400)});
-    box.appendChild(el('div',{class:'q'},el('h3',null,el('span',{class:'n',text:String(i+1)}),q[0]),el('p',{class:'hint',text:q[1]}),ta));
+function renderDims(){
+  const box=$('dims');box.textContent='';
+  low.forEach(i=>{const d=D[i];
+    box.appendChild(el('article',{class:'box dim'},
+      el('h3',{text:'【'+d[1]+'】'}),
+      el('p',{class:'big'},el('span',{class:'lab',text:'真正的原因'}),d[2]),
+      el('p',{class:'row2'},el('span',{class:'lab',text:'常見的誤會'}),d[3]),
+      el('p',{class:'row2'},el('span',{class:'lab',text:'這週試試'}),d[4]),
+      el('p',{class:'big'},el('span',{class:'lab',text:'需要人陪的訊號'}),d[5])));
   });
+  $('topLine').textContent=top!=null&&!low.includes(top)?`最高分的「${D[top][0]}」是妳現在的資源。做 7 天小實驗時，從它借力。`:'';
 }
-
-/* 行動卡：想先照顧的兩項排前面（單數天），其餘依序補上 */
-function ordered(){
-  const A=low.map(d=>CARDS.filter(c=>c[1]===d)),mine=[];for(let k=0;k<4;k++)A.forEach(x=>{if(x[k])mine.push(x[k])});const rest=CARDS.filter(c=>!low.includes(c[1]));
-  const out=[];let a=0,b=0;
-  for(let d=1;d<=30;d++){if((d%2===1||b>=rest.length)&&a<mine.length)out.push(mine[a++]);else out.push(rest[b++])}
-  return out;
+function renderTry(){
+  const sel=$('tryPick');sel.textContent='';
+  if(!low.length){sel.appendChild(el('option',{text:'先在上面選兩個面向'}));sel.disabled=true}
+  else{sel.disabled=false;if(data.tryDim==null||!low.includes(data.tryDim))data.tryDim=low[0];
+    low.forEach(i=>sel.appendChild(el('option',{value:String(i),text:D[i][0]+'｜'+D[i][4]})));sel.value=String(data.tryDim)}
+  sel.onchange=()=>{data.tryDim=Number(sel.value);saveData();renderMsg()};
+  const box=$('days');box.textContent='';
+  for(let d=1;d<=7;d++){const cb=el('input',{type:'checkbox'});cb.checked=data.days.includes(d);
+    cb.addEventListener('change',()=>{data.days=cb.checked?[...new Set([...data.days,d])]:data.days.filter(x=>x!==d);saveData();renderOk();renderMsg()});
+    box.appendChild(el('label',null,cb,'第 '+d+' 天'))}
+  renderOk();
+  const c=$('selfCheck');c.textContent='';
+  CHECKS.forEach(([k,t])=>{const r=el('input',{type:'radio',name:'sc',value:k});r.checked=data.check===k;
+    r.addEventListener('change',()=>{data.check=k;saveData();renderNext();renderMsg()});
+    c.appendChild(el('label',null,r,t))});
+  renderNext();
 }
-const FILTERS=[['all','全部'],['mine','我的兩項'],['self',CAT.self],['friend',CAT.friend],['event',CAT.event],['todo','還沒做']];
-function renderFilters(){
-  const box=$('filters');box.textContent='';
-  FILTERS.forEach(([k,label])=>box.appendChild(el('button',{type:'button','aria-pressed':String(data.filter===k),text:label,onclick:()=>{data.filter=k;saveData();renderFilters();renderCards()}})));
+function renderOk(){$('okLine').hidden=data.days.length<3}
+function renderNext(){
+  ['n1','n2','n3'].forEach(id=>$(id).classList.remove('hl'));
+  if(data.check==='notime')$('n2').classList.add('hl');
+  if(data.check==='stuck'){$('n1').classList.add('hl');$('n3').classList.add('hl')}
 }
-function renderCards(){
-  const box=$('cards');box.textContent='';
-  ordered().forEach((c,idx)=>{
-    const [id,dim,cat,text]=c,mine=low.includes(dim),done=!!data.done[id];
-    const f=data.filter;
-    if((f==='mine'&&!mine)||(['self','friend','event'].includes(f)&&cat!==f)||(f==='todo'&&done))return;
-    const cb=el('input',{type:'checkbox'});cb.checked=done;
-    cb.addEventListener('change',()=>{if(cb.checked)data.done[id]=1;else delete data.done[id];saveData();renderCards();renderProgress();renderMsg()});
-    box.appendChild(el('article',{class:'card'+(mine?' mine':'')+(done?' done':'')},
-      el('div',{class:'top'},el('span',{class:'day',text:'Day '+(idx+1)}),el('div',{class:'tags'},el('span',{class:'tag dim',text:D[dim][0]}),el('span',{class:'tag',text:CAT[cat]}))),
-      el('p',{text:text}),
-      el('label',null,cb,'做完了')));
-  });
-  if(!box.children.length)box.appendChild(el('p',{class:'hint',text:'這個分類目前沒有卡片。'}));
-}
-function doneCount(){return CARDS.filter(c=>data.done[c[0]]).length}
-function renderProgress(){const n=doneCount();$('barFill').style.width=(n/30*100)+'%';$('progress').textContent=`已完成 ${n} / 30 張`}
-
-/* 傳送訊息：只含進度與第 3 題最後一句（若有） */
-function lastLine(){const a=(data.answers[2]||'').trim();if(!a)return '';const m=a.split(/\n/).map(s=>s.trim()).filter(Boolean);return m[m.length-1].replace(/^這週(我)?(可以)?先做(的一件事是)?[:：]?/,'').trim().slice(0,80)}
 function message(){
-  const w=data.answers.filter(a=>a&&a.trim()).length;
-  const lines=['完整版盤點',`想先照顧：${low.map(i=>D[i][0]).join('、')||'未選'}`,`書寫 ${w}/3、行動卡 ${doneCount()}/30`];
-  const l=lastLine();if(l)lines.push('這週的第一步：'+l);
+  const ks=typeKeys();
+  const lines=['完整版盤點',`我的卡法：${ks.map(k=>TYPES[k][0]).join('＋')||'未選'}`,`想先照顧：${low.map(i=>D[i][0]).join('、')||'未選'}`,`7 天小實驗：${data.days.length}/7 天`];
+  const s=(data.stuck||'').trim().slice(0,200);if(s)lines.push('現在最卡的是：'+s);
   return lines.join('\n');
 }
 function renderMsg(){const m=message();$('msg').textContent=m;$('lineBtn').href=`https://line.me/R/oaMessage/${LINE_ID}/?${encodeURIComponent(m)}`}
+$('stuck').value=data.stuck||'';
+let t;$('stuck').addEventListener('input',e=>{data.stuck=e.target.value.slice(0,200);clearTimeout(t);t=setTimeout(saveData,400);renderMsg()});
 $('copyBtn').addEventListener('click',async()=>{const b=$('copyBtn');try{await navigator.clipboard.writeText(message());b.textContent='已複製'}catch(e){b.textContent='請手動選取上方文字'}setTimeout(()=>b.textContent='複製訊息',2200)});
 
-function renderAll(){renderScores();renderChips();renderQs();renderFilters();renderCards();renderProgress();renderMsg()}
+function renderAll(){renderScores();renderChips();renderType();renderDims();renderTry();renderMsg()}
 renderAll();
 })();
 </script>
