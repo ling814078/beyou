@@ -251,7 +251,7 @@ footer a{text-decoration:none;color:var(--green)}
       </a>
       <a class="r" href="#events">
         <span class="no">02</span>
-        <div><h3>我想認識新竹可以真實交流的女性</h3><p>12 月兩場：12/15（二）彩虹零食交換趴、12/18（五）人類圖自我探索小聚。不用準備自我介紹，想來就來。</p></div>
+        <div><h3>我想認識新竹可以真實交流的女性</h3><p id="publicEventsIntro">12 月兩場小聚已結束，謝謝大家一起來玩。下一場確認後會在這裡公布。</p></div>
         <span class="go">看近期活動 <span class="arrow">↓</span></span>
       </a>
       <a class="r" href="https://www.instagram.com/im_lynn33/" target="_blank" rel="noopener">
@@ -380,26 +380,9 @@ footer a{text-decoration:none;color:var(--green)}
 
 <section class="events" id="events">
   <div class="in">
-    <div class="head"><span class="label">Upcoming</span><h2>12 月主題小聚</h2></div>
+    <div class="head"><span class="label">Upcoming</span><h2>近期主題小聚</h2></div>
     <div class="evs" id="publicEvents">
-    <article class="ev">
-      <div class="date"><span>DEC</span><b>15</b><span>TUE</span></div>
-      <div class="ev-b">
-        <h3>🌈 BeYou 年末彩虹零食交換趴</h3>
-        <p class="meta">時間：13:00–16:00｜地點：錢櫃 新竹北大店｜費用：包廂費用當天參加者均攤｜報名截止：12/14（一）</p>
-        <p>每人準備紅、橙、黃、綠、藍、靛、紫七色小零食各一樣，現場交換驚喜。吃吃喝喝、唱唱歌、聊聊近況。</p>
-        <a class="pill pill-green" href="https://docs.google.com/forms/d/e/1FAIpQLScCGUQRrbZpJRTFVUMQorCx6h__ZgCcS5heB0N_epokZGENUA/viewform" target="_blank" rel="noopener">報名彩虹零食交換趴 <span class="arrow">↗</span></a>
-      </div>
-    </article>
-    <article class="ev">
-      <div class="date"><span>DEC</span><b>18</b><span>FRI</span></div>
-      <div class="ev-b">
-        <h3>✨ BeYou 人類圖自我探索小聚</h3>
-        <p class="meta">時間：14:00–16:00｜地點：待確認，報名後通知｜費用：免費，個人餐飲自付</p>
-        <p>輕鬆聊聊人類圖，分享各自生活裡的觀察。不需要基礎，也不做個人解盤。</p>
-        <a class="pill pill-green" href="https://docs.google.com/forms/d/e/1FAIpQLSeHoNFFunDlsxhTRWjjVq_aFfIslpKrTkYVtyTr5Dz5lrDSzQ/viewform" target="_blank" rel="noopener">報名人類圖自我探索 <span class="arrow">↗</span></a>
-      </div>
-    </article>
+      <p class="aside">12 月兩場小聚已結束，謝謝大家一起來玩。下一場確認後會在這裡公布。</p>
     </div>
     <p class="aside">場次會陸續更新，想第一時間收到通知，可以加 LINE。</p>
   </div>
@@ -454,7 +437,20 @@ footer a{text-decoration:none;color:var(--green)}
   if(!eventError&&Array.isArray(events)){
     const root=document.getElementById("publicEvents");
     if(root){
-      if(events.length)root.innerHTML=events.map(e=>{const d=dateParts(e.start_at);const end=e.end_at?dateParts(e.end_at).full:"";const meta=[e.start_at?d.full+(end?"–"+end:""):"",e.venue||"",e.address||"",e.fee||"",e.registration_deadline?"報名截止："+e.registration_deadline:""].filter(Boolean).join("｜");const link=e.registration_url?'<a class="pill pill-green" href="'+esc(e.registration_url)+'" target="_blank" rel="noopener">立即報名 <span class="arrow">↗</span></a>':"";return '<article class="ev"><div class="date"><span>'+d.month+'</span><b>'+d.day+'</b><span>'+d.weekday+'</span></div><div class="ev-b">'+(e.category?'<span class="tag">'+esc(e.category)+'</span>':"")+'<h3>'+esc(e.title)+'</h3><p class="meta">'+esc(meta)+'</p><p>'+esc(e.description).replace(/\n/g,"<br>")+'</p>'+link+'</div></article>'}).join("");
+      // 已結束的活動不再公開報名；保留後台歷史資料。
+      const now=new Date();
+      const taipeiDay=value=>{const parts=new Intl.DateTimeFormat("en",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(value);return ["year","month","day"].map(type=>parts.find(p=>p.type===type).value).join("-");};
+      const upcoming=events.filter(e=>{
+        const start=new Date(e.start_at);
+        if(!e.start_at||!Number.isFinite(start.getTime()))return false;
+        const end=e.end_at?new Date(e.end_at):null;
+        return end&&Number.isFinite(end.getTime())&&end>start?end>now:taipeiDay(start)>=taipeiDay(now);
+      });
+      if(upcoming.length){
+        const intro=document.getElementById("publicEventsIntro");
+        if(intro)intro.textContent="近期小聚與報名資訊會統一在這裡公布。";
+        root.innerHTML=upcoming.map(e=>{const d=dateParts(e.start_at);const end=e.end_at&&Number.isFinite(new Date(e.end_at).getTime())?dateParts(e.end_at).full:"";const meta=[e.start_at?d.full+(end?"–"+end:""):"",e.venue||"",e.address||"",e.fee||"",e.registration_deadline?"報名截止："+e.registration_deadline:""].filter(Boolean).join("｜");const link=e.registration_url?'<a class="pill pill-green" href="'+esc(e.registration_url)+'" target="_blank" rel="noopener">立即報名 <span class="arrow">↗</span></a>':"";return '<article class="ev"><div class="date"><span>'+d.month+'</span><b>'+d.day+'</b><span>'+d.weekday+'</span></div><div class="ev-b">'+(e.category?'<span class="tag">'+esc(e.category)+'</span>':"")+'<h3>'+esc(e.title)+'</h3><p class="meta">'+esc(meta)+'</p><p>'+esc(e.description).replace(/\n/g,"<br>")+'</p>'+link+'</div></article>'}).join("");
+      }
     }
   }
   const {data:ann,error:annError}=await client.from("announcements").select("id,title,content,category,pinned,published_at,created_at").eq("status","published").order("pinned",{ascending:false}).order("published_at",{ascending:false});
