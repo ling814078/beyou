@@ -170,6 +170,18 @@ details summary{cursor:pointer;color:var(--accent);font-weight:500;padding:6px 0
 .confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;background:var(--accent-soft);border-radius:12px;padding:10px 12px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.rate-prog{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:0}
+.rate-prog b{color:var(--fg);font-variant-numeric:tabular-nums}
+.dim.unrated output{color:var(--muted)}
+.dim.unrated input[type=range]{opacity:.55}
+.reveal{display:flex;flex-direction:column;gap:8px}
+.contents{display:contents}
+.next .btn-main{color:var(--bg);align-self:stretch}
+.sec{font:inherit;font-size:15px;color:var(--fg);text-decoration:underline;text-underline-offset:4px;align-self:flex-start;background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer;text-align:left}
+.next a.sec{font-weight:500;color:var(--fg);text-decoration:underline;display:inline-flex;align-items:center}
+.focus-act{background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.focus-act h3{font-family:var(--f-display);font-size:20px;margin:0}
+.focus-act p{margin:0}.focus-act .what{font-size:17px;font-weight:700;line-height:1.6}.focus-act .from{font-size:14px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -190,11 +202,16 @@ details summary{cursor:pointer;color:var(--accent);font-weight:500;padding:6px 0
     <section aria-labelledby="s1">
       <div class="step"><b>STEP 1</b><h2 id="s1">憑直覺打分</h2></div>
       <p class="hint">拉動滑桿，不用想太久。伴侶親密：單身的話，就寫妳與自己的親密感。</p>
-      <span class="sample" id="sampleTag">目前是範例分數，拉一下就換成妳的</span>
+      <p class="rate-prog" aria-live="polite"><span>已完成 <b id="rateN">0</b> / 8</span><span id="rateHint">每一項都拉一下或點一下</span></p>
       <div class="scale"><span>1　匱乏、焦慮、失衡</span><span>滿足、穩定、被滋養　10</span></div>
       <div class="dims" id="dims"></div>
+      <div class="reveal">
+        <button class="btn btn-main" id="revealBtn" type="button" hidden>看我的盤點結果</button>
+        <p class="hint" id="revealHint" aria-live="polite">8 項都評完，就能看結果。</p>
+      </div>
     </section>
 
+    <div class="contents" id="checkResult" hidden>
     <section aria-labelledby="s2">
       <div class="step"><b>STEP 2</b><h2 id="s2">妳的生命之輪</h2></div>
       <div class="wheel"><svg id="wheel" viewBox="-50 0 500 380" role="img" aria-label="生命之輪雷達圖"></svg></div>
@@ -205,11 +222,7 @@ details summary{cursor:pointer;color:var(--accent);font-weight:500;padding:6px 0
     <section aria-labelledby="s3">
       <div class="step"><b>STEP 3</b><h2 id="s3">從這兩項開始照顧</h2></div>
       <div class="tips" id="tips"></div>
-      <aside class="next">
-        <h3>興趣多、經歷廣，正在找新方向？</h3>
-        <p id="nextWhy">把散在不同人生階段的經驗放在一起，找出一直重複出現的能力。</p>
-        <a href="#strengths">接著做：妳的優勢藏在哪裡？ →</a>
-      </aside>
+      <div id="nextBox"></div>
     </section>
 
     <section class="send" aria-labelledby="s4">
@@ -231,6 +244,7 @@ details summary{cursor:pointer;color:var(--accent);font-weight:500;padding:6px 0
       <a class="btn btn-main" id="dlCheck" hidden>下載圖片</a>
       <p class="hint" id="imgHint" hidden>手機也可以長按圖片存到相簿。尺寸是 9:16，可以直接分享到限動，記得標註 @im_lynn33。</p>
     </section>
+    </div>
   </div>
 
   <!-- ================= 優勢導航 ================= -->
@@ -394,20 +408,37 @@ const D=[
  {k:'成長',name:'自我成長',q:'我有留時間給自己的學習、探索與內在整理嗎？',tip:'不是妳不上進，是時間都給了別人。',act:'在行事曆上鎖 30 分鐘，只留給自己學一樣想學的東西。',card:'參加一場活動'},
  {k:'快樂',name:'每日快樂',q:'在日常裡，我還能感受到純粹的喜悅與放鬆嗎？',tip:'快樂常常不是被奪走，是被「等一下再說」一直延後。',act:'做一件純粹好玩、沒有任何目的的小事。',card:'為自己做的一件事'}
 ];
-const SAMPLE=[6,7,5,4,3,7,5,6];
-let scores=SAMPLE.slice(),isSample=true,manual=null;
+const OLD_SAMPLE=[6,7,5,4,3,7,5,6]; // 舊版的範例分數，只用來辨認舊資料
+const DONE_KEY='abundance-done';
+let scores=Array(8).fill(5),rated=Array(8).fill(false),revealed=false,manual=null,oldData=false;
+const okScores8=a=>Array.isArray(a)&&a.length===8&&a.every(v=>Number.isInteger(v)&&v>=1&&v<=10);
 const savedScores=store.get('abundance-scores');
-if(Array.isArray(savedScores)&&savedScores.length===8&&savedScores.every(v=>Number.isInteger(v)&&v>=1&&v<=10)){scores=savedScores;isSample=false}
-const saveScores=()=>store.set('abundance-scores',scores);
+if(okScores8(savedScores)){scores=savedScores.slice();
+  if(store.get(DONE_KEY)===true){rated.fill(true);revealed=true}
+  else{ /* 舊版只要拉動一項就會存 8 項，跟範例相同的那幾項請她再確認一次 */
+    rated=scores.map((v,i)=>v!==OLD_SAMPLE[i]);oldData=true;
+    if(rated.every(Boolean)){revealed=true;oldData=false;store.set(DONE_KEY,true)}}}
+const saveScores=()=>{if(!revealed)return;store.set('abundance-scores',scores);store.set(DONE_KEY,true)};
+function markRated(i){if(rated[i])return;rated[i]=true;$('dim-'+i).classList.remove('unrated');updateProgress()}
+function updateProgress(){const n=rated.filter(Boolean).length;$('rateN').textContent=n;
+  $('rateHint').textContent=revealed?'分數可以隨時再調':(oldData?'有幾項要請妳再確認一次':'每一項都拉一下或點一下');
+  $('revealBtn').hidden=revealed||n<8;$('revealHint').hidden=revealed||n>=8;
+  $('revealHint').textContent=n?`還有 ${8-n} 項沒評，評完就能看結果。`:'8 項都評完，就能看結果。'}
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+function goTo(id,block){const t=$(id);if(t)t.scrollIntoView({behavior:calm(),block:block||'center'})}
+function reveal(){revealed=true;saveScores();$('checkResult').hidden=false;updateProgress();render();goTo('s2','start')}
 
 D.forEach((d,i)=>{
   const out=el('output',{id:'o'+i,for:'r'+i});
   const r=el('input',{type:'range',id:'r'+i,min:1,max:10,step:1,'aria-label':d.name+'分數'});r.value=scores[i];
-  r.addEventListener('input',()=>{scores[i]=+r.value;if(isSample){isSample=false;$('sampleTag').hidden=true}manual=null;saveScores();render()});
-  $('dims').appendChild(el('div',{class:'dim',id:'dim-'+i},el('label',{for:'r'+i,text:String(i+1).padStart(2,'0')+'　'+d.name}),out,el('span',{class:'q',text:d.q}),r));
+  r.addEventListener('input',()=>{scores[i]=+r.value;markRated(i);manual=null;saveScores();render()});
+  ['change','pointerup','keyup'].forEach(ev=>r.addEventListener(ev,e=>{if(e.key==='Tab')return;markRated(i);render()}));
+  $('dims').appendChild(el('div',{class:rated[i]?'dim':'dim unrated',id:'dim-'+i},el('label',{for:'r'+i,text:String(i+1).padStart(2,'0')+'　'+d.name}),out,el('span',{class:'q',text:d.q}),r));
   $('chips').appendChild(el('button',{type:'button',class:'chip',id:'c'+i,text:d.k,onclick:()=>{const cur=lowest().slice();if(cur.includes(i))return;manual=[cur[1],i];render()}}));
 });
-if(!isSample)$('sampleTag').hidden=true;
+$('revealBtn').addEventListener('click',reveal);
+if(revealed)$('checkResult').hidden=false;
+updateProgress();
 function lowest(){if(manual&&manual.length===2)return manual;return scores.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,2).map(x=>x[1])}
 function pt(cx,cy,r,i){const a=(-90+i*45)*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]}
 function drawWheel(){
@@ -422,14 +453,39 @@ function drawWheel(){
 function message(){const low=lowest();return `盤點：${low.map(i=>D[i].k).join('、')}\n我的分數：${D.map((d,i)=>d.k+scores[i]).join('、')}`}
 function render(){
   const low=lowest();
-  D.forEach((d,i)=>{$('o'+i).textContent=scores[i];$('dim-'+i).classList.toggle('is-low',low.includes(i));$('c'+i).setAttribute('aria-pressed',low.includes(i))});
+  D.forEach((d,i)=>{$('o'+i).textContent=rated[i]?scores[i]:'—';$('dim-'+i).classList.toggle('is-low',revealed&&low.includes(i));$('c'+i).setAttribute('aria-pressed',low.includes(i))});
   drawWheel();
   const tips=$('tips');tips.textContent='';
-  low.forEach(i=>{const d=D[i];tips.appendChild(el('article',{class:'tip'},el('h3',null,d.name,el('span',{text:scores[i]+' / 10'})),el('p',{text:d.tip}),el('p',{class:'act',text:'這週試試：'+d.act}),el('p',{class:'card',text:'對應完整版的行動卡：'+d.card})))});
+  low.forEach(i=>{const d=D[i];tips.appendChild(el('article',{class:'tip'},el('h3',null,d.name,el('span',{text:scores[i]+' / 10'})),el('p',{text:d.tip}),el('p',{class:'act',id:'act-'+i,text:'這週試試：'+d.act})))});
   const m=message();$('msg').textContent=m;$('lineBtn').href=lineUrl(m);
   $('resultImg').hidden=true;$('imgHint').hidden=true;$('dlCheck').hidden=true;
-  const dir=low.filter(i=>i===5||i===6);
-  $('nextWhy').textContent=dir.length?`妳的「${dir.map(i=>D[i].k).join('、')}」分數偏低，常常不是能力不夠，而是還沒找到用得上的地方。先找出妳跨經驗重複出現的優勢。`:'把散在不同人生階段的經驗放在一起，找出一直重複出現的能力。';
+  renderNext(low);
+}
+/* 依最低兩項給下一步。優先序和 LINE 回覆範本一致：工作／成長 → 朋友 → 金錢 → 其他 */
+function renderNext(low){
+  const box=$('nextBox');box.textContent='';
+  const main=(text,href,ext)=>el('a',{class:'btn btn-main',href,target:ext?'_blank':null,rel:ext?'noopener':null},text);
+  const sec=(text,fn)=>el('button',{type:'button',class:'sec',onclick:fn},text);
+  if(low.includes(5)||low.includes(6)){
+    const dir=low.filter(i=>i===5||i===6).map(i=>D[i].k).join('、');
+    box.appendChild(el('aside',{class:'next'},el('h3',{text:'妳的下一步'}),
+      el('p',{text:`「${dir}」分數偏低，很多時候是能力還沒找到用得上的地方。先把做過的事寫下來，看看哪一種能力一直出現。`}),
+      main('接著找：我的優勢藏在哪裡？','#strengths'),
+      low.includes(5)?el('a',{class:'sec',href:'https://ling814078.github.io/imlynn33/',target:'_blank',rel:'noopener'},'已經一人工作了？改做 3 分鐘卡點診斷'):null,
+      sec('先做這週的小行動就好',()=>goTo('act-'+(low.includes(5)?5:6)))));
+  }else if(low.includes(3)){
+    box.appendChild(el('aside',{class:'next'},el('h3',{text:'妳的下一步'}),
+      el('p',{text:'妳現在比較需要的，可能是幾個能好好說話的人。BeYou 在新竹有不定期的主題小聚，不用準備自我介紹。'}),
+      main('用 LINE 問下一場小聚',lineUrl('小聚'),true),
+      el('p',{text:'會打開 LINE 並帶入「小聚」兩個字，按送出才會傳給我。'}),
+      sec('先傳訊息給一位老朋友',()=>goTo('act-3'))));
+  }else{
+    const money=low.includes(4),i=money?4:low[0],d=D[i];
+    box.appendChild(el('div',{class:'focus-act'},el('h3',{text:'這週先做這一件就好'}),
+      el('p',{class:'what',text:d.act}),
+      el('p',{class:'from',text:`從「${d.name}」開始，做完感受一下有沒有哪裡不一樣。`}),
+      money?sec('想聊聊卡住的地方？把結果傳給我',()=>goTo('s4')):sec('存一張結果圖，提醒自己',()=>goTo('s5'))));
+  }
 }
 copyText($('copyBtn'),message,$('msg'));
 
@@ -789,7 +845,7 @@ $('makeNav').addEventListener('click',()=>drawNav(false));
 $('makeNavShare').addEventListener('click',()=>drawNav(true));
 
 /* ---------- backup ---------- */
-function buildBackup(){return JSON.stringify({app:'beyou-abundance',version:2,exportedAt:new Date().toISOString(),scores:isSample?null:scores,strengths:sSample?null:S})}
+function buildBackup(){return JSON.stringify({app:'beyou-abundance',version:2,exportedAt:new Date().toISOString(),scores:revealed?scores:null,strengths:sSample?null:S})}
 function today(){const n=new Date();return `${n.getFullYear()}${String(n.getMonth()+1).padStart(2,'0')}${String(n.getDate()).padStart(2,'0')}`}
 if(!CAN_DOWNLOAD)$('bkDl').hidden=true;
 $('bkDl').addEventListener('click',()=>{try{const u=URL.createObjectURL(new Blob([buildBackup()],{type:'application/json'}));const a=el('a',{href:u,download:`BeYou-備份-${today()}.json`});document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);$('bkMsg').textContent='已下載備份檔，請存在妳找得到的地方。'}catch(e){$('bkMsg').textContent='這個瀏覽器無法下載，請改用「複製備份文字」。'}});
@@ -814,7 +870,7 @@ $('bkCheck').addEventListener('click',()=>{const f=$('bkFile').files&&$('bkFile'
   else checkBackup($('bkIn').value.trim())});
 $('bkNo').addEventListener('click',()=>{pendingBackup=null;$('bkConfirm').hidden=true});
 $('bkYes').addEventListener('click',()=>{if(!pendingBackup)return;let ok=true;
-  if(pendingBackup.scores)ok=store.set('abundance-scores',pendingBackup.scores)&&ok;
+  if(pendingBackup.scores)ok=store.set('abundance-scores',pendingBackup.scores)&&store.set(DONE_KEY,true)&&ok;
   if(pendingBackup.strengths)ok=store.set(KEY2,pendingBackup.strengths)&&ok;
   if(!ok){$('bkMsg').textContent='這個瀏覽器無法儲存，還原沒有成功。';return}
   location.reload()});
@@ -822,7 +878,7 @@ $('bkYes').addEventListener('click',()=>{if(!pendingBackup)return;let ok=true;
 /* ---------- wipe ---------- */
 $('wipeBtn').addEventListener('click',()=>{$('wipeConfirm').hidden=false});
 $('wipeNo').addEventListener('click',()=>{$('wipeConfirm').hidden=true});
-$('wipeYes').addEventListener('click',()=>{['abundance-scores',KEY1,KEY2].forEach(store.del);location.reload()});
+$('wipeYes').addEventListener('click',()=>{['abundance-scores',DONE_KEY,KEY1,KEY2].forEach(store.del);location.reload()});
 
 /* ---------- routing ---------- */
 function route(){const st=location.hash==='#strengths';$('view-check').hidden=st;$('view-strengths').hidden=!st;

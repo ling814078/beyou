@@ -186,6 +186,17 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-betwe
 footer nav{position:static;background:none;border:0;backdrop-filter:none;display:flex;gap:18px;flex-wrap:wrap}
 footer a{text-decoration:none;color:var(--green)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill,.r{transition:none}}
+/* 2026-12 精簡版 */
+.proof{font-family:var(--sans);font-size:14px;color:var(--muted)}
+.r{grid-template-columns:1fr auto}
+.card p{color:var(--muted);font-size:16px}
+.card.core::after{content:none}
+.svc{grid-template-columns:1.15fr .85fr}
+section{padding:76px 0}.hero{padding:64px 0}
+.cta-box{padding:48px 28px}
+@media (max-width:900px){.svc{grid-template-columns:1fr}}
+@media (max-width:860px){.cover{display:none}}
+@media (max-width:640px){section{padding:48px 0}.hero{padding:40px 0 44px}.head{margin-bottom:22px}.r{grid-template-columns:1fr;gap:8px;padding:22px 0}.r .go{grid-column:1}.card{padding:24px 20px}.cta-box{padding:40px 22px;border-radius:20px}details{padding:14px 0}summary{font-size:17px}}
 </style>
 <script>if (new URLSearchParams(location.search).get('embed') === 'events') document.documentElement.classList.add('events-embed');</script>
 <style>
@@ -203,10 +214,10 @@ footer a{text-decoration:none;color:var(--green)}
   <div class="in">
     <a class="logo" href="#top">BeYou <i>Lab.</i></a>
     <div class="links">
-      <a href="#services">個人服務</a>
+      <a href="#start">免費工具</a>
+      <a href="https://ling814078.github.io/linlin/">一對一</a>
       <a href="#about">關於琳琳</a>
-      <a href="#circle">認識 BeYou</a>
-      <a href="#events">近期活動</a>
+      <a href="#events">近期小聚</a>
     </div>
     <a class="pill pill-green" href="https://lin.ee/pWa9RGJ" target="_blank" rel="noopener">加 LINE 聊聊</a>
   </div>
@@ -216,171 +227,95 @@ footer a{text-decoration:none;color:var(--green)}
 <section class="hero" id="top">
   <div class="in">
     <div class="hero-txt">
-      <span class="label">Hsinchu · Connect × Learn × Act</span>
       <h1><span class="l1">妳好，我是琳琳。</span><span class="l2">讓妳先被理解，</span><span class="l3">再開始。</span></h1>
-      <p class="lead">給 30+ 的妳，正在一人工作，或摸索下一段職涯。想整理自己的狀態與方向，可以先做免費盤點、找我個別聊；想認識同行的女性，歡迎來 BeYou 聚會。</p>
+      <p class="lead">給 30+、正在一人工作，或還在找下一步的妳。先花 3 分鐘看看自己現在的狀態，需要的時候，我陪妳一起整理。</p>
       <div class="row">
         <a class="pill pill-terra" href="check/">開始免費盤點 <span class="arrow">→</span></a>
-        <a class="pill pill-line" href="#start">找到我的下一步</a>
+        <a class="pill pill-line" href="https://ling814078.github.io/linlin/">一對一探索盤點</a>
       </div>
+      <p class="proof">10 年一人工作，在新竹和 80 多位女性交流過</p>
     </div>
     <aside class="cover" aria-label="BeYou 豐盛實驗室">
       <div class="cover-in">
         <span class="cover-tag">BEYOU LAB</span>
         <blockquote>陪 30+ 女性，<br>把卡住的想法，<br>整理成下一步。</blockquote>
-        <span class="who">— 琳琳｜BeYou 豐盛實驗室發起人</span>
-        <div class="stats">
-          <div><b>80+</b><span>位女性交流過</span></div>
-          <div><b>10</b><span>年一人工作</span></div>
-          <div><b>3</b><span>分鐘免費盤點</span></div>
-        </div>
+        <span class="who">琳琳｜BeYou 豐盛實驗室發起人</span>
       </div>
     </aside>
   </div>
 </section>
 
-<svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C 240 8, 480 8, 720 28 S 1200 52, 1440 22 L1440 56 L0 56 Z"/></svg>
 <section class="start" id="start">
   <div class="in">
-    <div class="head"><span class="label">Where to start</span><h2>妳現在想從哪裡開始？</h2></div>
+    <div class="head"><h2>哪一句比較像現在的妳？</h2></div>
     <div class="rows">
       <a class="r main" href="check/">
-        <span class="no">01</span>
-        <div><span class="tag">免費・約 3 分鐘</span><h3>我想先看看自己現在的狀態</h3><p>用 8 個生活面向畫出妳的生命之輪，再用「優勢導航」把不同階段的經驗放在一起，找出一直重複出現的能力。資料只存在妳的手機。</p></div>
-        <span class="go">開始免費盤點 <span class="arrow">→</span></span>
+        <div><h3>最近有點累，說不上來哪裡不對</h3><p>豐盛人生盤點：替 8 個生活面向打分，看見哪一塊最需要照顧。</p></div>
+        <span class="go">免費・3 分鐘 <span class="arrow">→</span></span>
       </a>
-      <a class="r" href="#events">
-        <span class="no">02</span>
-        <div><h3>我想認識新竹可以真實交流的女性</h3><p id="publicEventsIntro">12 月兩場小聚已結束，謝謝大家一起來玩。下一場確認後會在這裡公布。</p></div>
-        <span class="go">看近期活動 <span class="arrow">↓</span></span>
+      <a class="r main" href="https://ling814078.github.io/imlynn33/">
+        <div><h3>已經在一人工作，卻一直卡著</h3><p>一人工作卡點診斷：5 題，找出卡在哪個環節，和這 7 天先做的一件事。</p></div>
+        <span class="go">免費・3 分鐘 <span class="arrow">→</span></span>
       </a>
-      <a class="r" href="https://www.instagram.com/im_lynn33/" target="_blank" rel="noopener">
-        <span class="no">03</span>
-        <div><h3>我想先看看琳琳是誰</h3><p>IG @im_lynn33，一人工作和生活裡的實驗紀錄。</p></div>
-        <span class="go">前往 Instagram <span class="arrow">↗</span></span>
+      <a class="r main" href="check/#strengths">
+        <div><h3>會的很多，講不清楚自己</h3><p>優勢導航：把不同階段的經驗寫成卡片，找出一直重複出現的能力。</p></div>
+        <span class="go">免費・自己慢慢寫 <span class="arrow">→</span></span>
       </a>
     </div>
-    <p class="aside">已經在一人工作，但不確定卡在哪個環節？可以先做 3 分鐘的 <a href="https://ling814078.github.io/imlynn33/">一人工作卡點診斷</a>。</p>
   </div>
 </section>
 
 <section id="services">
   <div class="in">
-    <div class="head">
-      <span class="label">Services</span>
-      <h2>先自己看一次，<br>需要時再一起往下整理。</h2>
-      <p class="lead">工具幫妳先看見現在的自己；工作坊和對談，幫妳把看見的東西，變成一個這週就能試的行動。</p>
-    </div>
+    <div class="head"><h2>想有人陪妳一起看</h2></div>
     <div class="svc">
-      <article class="card">
-        <span class="lv">01 · ON YOUR OWN</span>
-        <h3>豐盛人生盤點<br>＋優勢導航</h3>
-        <span class="price">免費</span>
-        <ul>
-          <li>豐盛盤點：8 個生活面向的生命之輪</li>
-          <li>優勢導航：從不同經驗找出重複出現的能力</li>
-          <li>做完傳到 LINE，換一則整理小建議和完整版盤點表</li>
-        </ul>
-        <div class="pair">
-          <a class="pill pill-green" href="check/#check">豐盛盤點・3 分鐘 <span class="arrow">→</span></a>
-          <a class="sublink" href="check/#strengths">興趣多、經歷廣？直接做優勢導航 <span class="arrow">→</span></a>
-        </div>
-      </article>
-      <article class="card core" id="lab">
-        <span class="lv">02 · TOGETHER</span>
-        <h3>優勢線索實驗室</h3>
-        <span class="price">首場籌備中・6–10 人</span>
-        <ul>
-          <li>90 分鐘小團體工作坊，新竹平日下午</li>
-          <li>寫經驗卡、找優勢線索、同伴互相回饋</li>
-          <li>帶走一張優勢導航圖和七天行動實驗</li>
-        </ul>
-        <a class="pill pill-terra" href="https://lin.ee/pWa9RGJ" target="_blank" rel="noopener">LINE 輸入「實驗室」排隊</a>
-      </article>
-      <article class="card">
-        <span class="lv">03 · ONE ON ONE</span>
+      <article class="card core">
         <h3>一對一探索盤點</h3>
         <span class="price">NT$888・首波 15 位</span>
-        <ul>
-          <li>60 分鐘線上對談＋書面《探索盤點報告》</li>
-          <li>卡點拆解、2–3 個有證據的優勢線索</li>
-          <li>一個七天內就能試的行動實驗</li>
-        </ul>
-        <a class="pill pill-line" href="https://ling814078.github.io/linlin/">了解一對一 <span class="arrow">→</span></a>
+        <p>60 分鐘線上對談。我們從妳真實做過的事裡，找出 2–3 個有證據的優勢線索，再定一個七天內能試的行動。會後有一份書面報告。</p>
+        <a class="pill pill-terra" href="https://ling814078.github.io/linlin/">看看會拿到什麼 <span class="arrow">→</span></a>
+      </article>
+      <article class="card" id="lab">
+        <h3>優勢線索實驗室</h3>
+        <span class="price">首場籌備中・6–10 人</span>
+        <p>90 分鐘小團體工作坊，新竹平日下午。寫經驗卡、互相回饋，帶走一張優勢導航圖和七天行動。</p>
+        <a class="pill pill-line" href="https://lin.ee/pWa9RGJ" target="_blank" rel="noopener">LINE 輸入「實驗室」排隊</a>
       </article>
     </div>
-    <p class="note">我不給標準答案，也不做陪跑；工具只看妳真實做過的事，不用命盤或牌卡。</p>
+    <p class="note">不用命盤或牌卡，也不做陪跑。</p>
   </div>
 </section>
 
-<div class="band" aria-label="琳琳的話">
-  <div class="in">
-    <div class="frame">
-      <span class="cover-tag">IN HER WORDS</span>
-      <p>我不給標準答案，<br>我陪妳找到自己的答案。</p>
-      <small>— 琳琳</small>
-    </div>
-  </div>
-</div>
-
 <section id="about">
   <div class="in about">
-    <div class="head" style="margin:0">
-      <span class="label">About Lynn</span>
-      <h2>從十年美甲工作，<br>走到女性交流圈。</h2>
-    </div>
+    <div class="head" style="margin:0"><h2>從十年美甲工作，<br>走到女性交流圈。</h2></div>
     <div class="txt">
-      <p>10 年的美甲師工作，讓我學會的不只是技術，還有怎麼在一段對話裡真正聽見一個人。</p>
-      <p class="ruled">我遇過很多女性，她們不缺才華，缺的是一個能說真話、也能被理解的地方。</p>
-      <p>所以我在新竹發起 BeYou，讓大家坐下來聊聊，把過去的經驗說清楚，也聽聽別人怎麼走過類似的路。</p>
-      <p>我也提供個人整理服務，陪妳把自己的狀態、累積的經驗和眼前的卡點說清楚，一起找到可以開始的一步。</p>
+      <p>10 年的美甲師工作，讓我學會在一段對話裡真正聽見一個人。</p>
+      <p>我遇過很多女性，她們不缺才華，缺的是一個能說真話、也能被理解的地方。所以我在新竹發起 BeYou。</p>
+      <p class="ruled">我不給標準答案，我陪妳找到自己的答案。</p>
     </div>
   </div>
 </section>
 
 <section id="circle" style="padding-top:0">
   <div class="in">
-    <div class="head">
-      <span class="label">The Circle</span>
+    <div class="head" style="margin:0">
       <h2>BeYou 是新竹的女性交流圈</h2>
-      <p class="lead">我們透過閱讀、對話和共學，認識不同領域的女性，也一起把想嘗試的事拆成做得到的一步。</p>
-    </div>
-    <div class="ways">
-      <div class="way">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12c6-3 12-3 18 1v25c-6-4-12-4-18-1z"/><path d="M42 12c-6-3-12-3-18 1v25c6-4 12-4 18-1z"/></svg>
-        <h3>讀書會</h3><p>從一本書出發，聊到自己的生活與工作。</p>
-      </div>
-      <div class="way">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h24v16H16l-6 5v-5H6z"/><path d="M34 18h8v14h-4v5l-6-5h-8v-4"/></svg>
-        <h3>跨界對話</h3><p>聽不同女性分享她們的摸索、轉彎與選擇。</p>
-      </div>
-      <div class="way">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38V18l14-8 14 8v20"/><path d="M18 38V26h12v12"/><path d="M6 38h36"/></svg>
-        <h3>實作共學</h3><p>帶著真實題目來，帶著一個能動手的步驟離開。</p>
-      </div>
-      <div class="way">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="24" r="7"/><circle cx="35" cy="14" r="5"/><circle cx="35" cy="34" r="5"/><path d="M19 21l11-5M19 27l11 5"/></svg>
-        <h3>資源連結</h3><p>讓彼此的能力與需要，在對的時機遇見。</p>
-      </div>
-    </div>
-    <div class="steps" aria-label="參加 BeYou 主題小聚的三個步驟">
-      <div class="st"><b>1</b><div><h3>挑一場</h3><p>在下方「近期活動」選一場有興趣的。</p></div></div>
-      <div class="st"><b>2</b><div><h3>報名</h3><p>點活動卡上的報名按鈕，或加 LINE 告訴琳琳。</p></div></div>
-      <div class="st"><b>3</b><div><h3>帶著近況來</h3><p>不用準備自我介紹，帶一件最近在想的事就好。</p></div></div>
+      <p class="lead">我們不定期辦主題小聚，有讀書、跨界對話，也有實作。這裡不比成就，帶一件最近在想的事來就好。</p>
     </div>
   </div>
 </section>
 
 <section class="events" id="announcements" style="padding-bottom:48px" hidden>
   <div class="in">
-    <div class="head"><span class="label">Latest Updates</span><h2>最新公告</h2><p class="lead">活動提醒與最新異動，統一在這裡更新。</p></div>
+    <div class="head"><h2>最新公告</h2><p class="lead">活動提醒與最新異動，統一在這裡更新。</p></div>
     <div id="publicAnnouncements" class="evs"><p class="aside">目前沒有最新公告。</p></div>
   </div>
 </section>
 
 <section class="events" id="events">
   <div class="in">
-    <div class="head"><span class="label">Upcoming</span><h2>近期主題小聚</h2></div>
+    <div class="head"><h2>近期主題小聚</h2></div>
     <div class="evs" id="publicEvents">
       <p class="aside">12 月兩場小聚已結束，謝謝大家一起來玩。下一場確認後會在這裡公布。</p>
     </div>
@@ -390,14 +325,12 @@ footer a{text-decoration:none;color:var(--green)}
 
 <section id="faq">
   <div class="in">
-    <div class="head"><span class="label">FAQ</span><h2>妳可能想問的</h2></div>
+    <div class="head"><h2>妳可能想問的</h2></div>
     <div class="faq">
-      <details><summary>個人服務和 BeYou 活動，怎麼選？</summary><p>想針對自己的狀態、能力或工作方向整理，可以先做免費盤點，再看要參加優勢線索實驗室或一對一探索盤點。想認識同伴、聽不同經驗，可以從 BeYou 活動開始。</p></details>
-      <details><summary>優勢線索實驗室和一對一探索盤點差在哪？</summary><p>實驗室是 6–10 人一起做的 90 分鐘工作坊，有同伴互相回饋；一對一只看妳一個人，60 分鐘，會多一份書面報告。</p></details>
-      <details><summary>還沒有明確方向，也適合來嗎？</summary><p>適合。帶著目前的狀態或困惑來就好，不需要完整計畫。</p></details>
-      <details><summary>一定要是一人工作者才能參加嗎？</summary><p>不用。只要妳是 30+、正在探索工作或生活的新方向，都歡迎。</p></details>
-      <details><summary>第一次加 LINE，不知道要說什麼？</summary><p>可以直接傳「盤點」「實驗室」或「活動」，也可以寫：「嗨琳琳，我目前在＿＿，想了解＿＿。」</p></details>
-      <details><summary>費用怎麼算？</summary><p>免費盤點可以直接使用。一對一探索盤點首波體驗價 NT$888；優勢線索實驗室與 BeYou 活動，依當次公告。</p></details>
+      <details><summary>免費工具、實驗室和一對一，先選哪個？</summary><p>先做免費工具，看完結果再決定就好。實驗室有 6–10 位同伴互相回饋；一對一只看妳一個人，會多一份書面報告。</p></details>
+      <details><summary>還沒有明確方向，也適合來嗎？</summary><p>適合。帶著目前的狀態或困惑來就好，不需要完整計畫，也不一定要是一人工作者。</p></details>
+      <details><summary>費用怎麼算？</summary><p>盤點、優勢導航和卡點診斷都免費。一對一首波體驗價 NT$888。實驗室與 BeYou 活動依當次公告。</p></details>
+      <details><summary>第一次加 LINE，不知道要說什麼？</summary><p>可以直接傳「盤點」「實驗室」或「小聚」，也可以寫：「嗨琳琳，我目前在＿＿，想了解＿＿。」</p></details>
     </div>
   </div>
 </section>
@@ -405,9 +338,8 @@ footer a{text-decoration:none;color:var(--green)}
 <section style="padding-top:0">
   <div class="in">
     <div class="cta-box">
-      <span class="label" style="color:#F6E6DC">Let's talk</span>
-      <h2>先帶著真實的自己來，<br>我們再一起整理。</h2>
-      <p>想了解個人服務，或問下一場 BeYou 活動，都可以告訴我妳現在最在意的一件事。</p>
+      <h2>還不確定從哪開始？</h2>
+      <p>傳一句妳現在最在意的事給我就好。</p>
       <div class="row">
         <a class="pill pill-white" href="https://lin.ee/pWa9RGJ" target="_blank" rel="noopener">加 LINE 聊聊</a>
         <a class="pill pill-ghost-w" href="https://www.instagram.com/im_lynn33/" target="_blank" rel="noopener">Instagram @im_lynn33</a>
